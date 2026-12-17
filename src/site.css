@@ -1,0 +1,567 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Environmental Management Laboratory - design system
+   Palette: Wada Sanzo, Haishoku Soukan (1933), Combination 296
+     Sulphur Yellow  #F5ECC2  paper
+     Ochraceous Salmon #D8A37B  accent
+     Pale Raw Umber  #71502F  secondary text, links
+     Slate Color     #34454C  ink
+   Green and navy belong to the lab logo. They are never used for UI.
+   ========================================================================== */
+
+/* ---------- Self-hosted fonts (SIL Open Font License 1.1) ---------- */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../fonts/fraunces-var-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../fonts/fraunces-var-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../fonts/fraunces-var-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../fonts/figtree-var-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../fonts/figtree-var-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: italic;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../fonts/figtree-var-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: italic;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../fonts/figtree-var-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- Design tokens ---------- */
+@theme {
+  /* Palette: Wada Sanzo, Combination 296 */
+  --color-paper: #f5ecc2; /* Sulphur Yellow */
+  --color-paper-lift: #fbf6e1; /* Sulphur Yellow, lightened: cards */
+  --color-paper-deep: #eadca6; /* Sulphur Yellow, deepened: footer, pressed */
+  --color-salmon: #d8a37b; /* Ochraceous Salmon */
+  --color-salmon-soft: #ebd2b4; /* Ochraceous Salmon + Sulphur Yellow: tags, highlights */
+  --color-umber: #71502f; /* Pale Raw Umber: secondary text, links */
+  --color-ink: #34454c; /* Slate Color: body text, headings, primary button */
+  --color-ink-soft: #52636a; /* Slate Color + Sulphur Yellow: muted text */
+  --color-rule: #d9cba0; /* hairline: Sulphur Yellow + a little Pale Raw Umber */
+  --color-rule-strong: #bfae80;
+  --color-edge: #9b805e; /* Pale Raw Umber + Sulphur Yellow to 3:1: form borders */
+  /* Logo colours - reserved for the logo, never for interface elements */
+  --color-leaf: #62b24c;
+  --color-navy: #1b3f7a;
+
+  /* Type */
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.75; /* 18px / 31.5px */
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.6; /* 14px: the smallest text on the site */
+  --text-lede: 1.3125rem;
+  --text-lede--line-height: 1.55; /* 21px */
+  --text-hero: clamp(2.6rem, 1.4rem + 3.5vw, 4.125rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.02em;
+  --text-h1: clamp(2.75rem, 1.5rem + 4.6vw, 4.75rem);
+  --text-h1--line-height: 1.04;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.005em;
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.4;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.12em;
+  --text-label--font-weight: 600;
+
+  /* Shape and motion */
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 0 rgba(52, 68, 76, 0.04), 0 14px 34px -20px rgba(113, 80, 47, 0.35);
+  --shadow-lift: 0 2px 0 rgba(52, 68, 76, 0.05), 0 24px 44px -22px rgba(113, 80, 47, 0.45);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+    font-optical-sizing: auto;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Faint paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .44 0 0 0 0 .31 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  h3,
+  h4 {
+    font-weight: 500;
+  }
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+    text-decoration-color: color-mix(in oklab, var(--color-umber) 55%, transparent);
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-umber);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-salmon);
+    color: var(--color-ink);
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  summary {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  @media print {
+    body::before {
+      display: none;
+    }
+  }
+}
+
+/* ---------- Custom utilities ---------- */
+@utility muted {
+  color: var(--color-ink-soft);
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  /* Layout */
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1200px;
+    padding-inline: 1.25rem;
+    @media (min-width: 40rem) {
+      padding-inline: 2rem;
+    }
+    @media (min-width: 64rem) {
+      padding-inline: 3rem;
+    }
+  }
+  .section {
+    padding-block: 5rem;
+    @media (min-width: 48rem) {
+      padding-block: 7rem;
+    }
+  }
+  .section-sm {
+    padding-block: 3.5rem;
+    @media (min-width: 48rem) {
+      padding-block: 5rem;
+    }
+  }
+  .measure {
+    max-width: 66ch;
+  }
+  .measure-sm {
+    max-width: 52ch;
+  }
+
+  /* Skip link and sample notice */
+  .skip {
+    @apply fixed top-3 left-3 z-[70] -translate-y-24 rounded-full bg-ink px-5 py-3 font-semibold no-underline text-paper transition-transform;
+    &:focus {
+      transform: translateY(0);
+    }
+  }
+  .sample-bar {
+    @apply border-b border-rule-strong bg-paper-deep;
+  }
+  .sample-bar-inner {
+    @apply flex items-center justify-between gap-4 py-2.5 text-small text-umber;
+  }
+  .sample-bar button {
+    @apply shrink-0 rounded-full border-[1.5px] border-umber px-3 py-1 font-semibold text-umber no-underline;
+  }
+
+  /* Header */
+  .site-header {
+    @apply sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur-md;
+  }
+  .header-inner {
+    @apply flex min-h-20 items-center justify-between gap-4;
+  }
+  .brand {
+    @apply flex items-center gap-3.5 no-underline;
+  }
+  .brand-logo {
+    @apply size-14 shrink-0;
+    @media (min-width: 64rem) {
+      width: 4rem;
+      height: 4rem;
+    }
+  }
+  .brand-name {
+    @apply font-display text-xl leading-[1.12] font-medium tracking-[-0.01em] text-ink;
+  }
+  .nav-toggle {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-ink px-4 py-2 text-small font-semibold text-ink;
+    @media (min-width: 80rem) {
+      display: none;
+    }
+  }
+  .js .nav-toggle .icon-close {
+    display: none;
+  }
+  .js .nav-open .nav-toggle .icon-close {
+    display: block;
+  }
+  .js .nav-open .nav-toggle .icon-menu {
+    display: none;
+  }
+  .no-js .nav-toggle {
+    display: none;
+  }
+  .site-nav {
+    @apply max-xl:absolute max-xl:top-full max-xl:right-0 max-xl:left-0 max-xl:border-t max-xl:border-rule max-xl:bg-paper max-xl:px-5 max-xl:py-3;
+  }
+  .js .site-nav {
+    @apply max-xl:hidden;
+  }
+  .js .nav-open .site-nav {
+    @apply max-xl:block;
+  }
+  .site-nav ul {
+    @apply flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-1.5;
+  }
+  .site-nav a {
+    @apply block rounded-full px-3.5 py-2.5 text-[1.0625rem] font-medium no-underline text-umber transition-colors hover:bg-salmon-soft/70 hover:text-ink xl:px-3 xl:py-2;
+  }
+  .site-nav a[aria-current="page"] {
+    @apply bg-salmon-soft text-ink;
+  }
+
+  /* Footer */
+  .site-footer {
+    @apply border-t border-rule-strong bg-paper-deep;
+  }
+  .footer-grid {
+    @apply grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[2fr_0.9fr_0.9fr_1.1fr] lg:gap-12;
+  }
+  .foot-h {
+    @apply mb-4 text-label font-semibold text-umber;
+  }
+  .site-footer ul {
+    @apply flex flex-col gap-2.5;
+  }
+  .site-footer a {
+    @apply no-underline decoration-rule-strong underline-offset-4 hover:underline hover:decoration-umber;
+  }
+  .footer-bottom {
+    @apply flex flex-col gap-2 border-t border-rule-strong py-6 text-small text-umber md:flex-row md:items-center md:justify-between;
+  }
+
+  /* Text */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-label font-semibold text-umber;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply size-2 rounded-[3px] bg-salmon;
+  }
+  .lede {
+    @apply text-lede text-umber;
+  }
+  .page-hero {
+    @apply border-b border-rule py-14 md:py-20;
+  }
+  .section-head {
+    @apply flex flex-col gap-6 md:flex-row md:items-end md:justify-between;
+  }
+  .section-head h2 {
+    @apply mt-4;
+  }
+  .section-head > a {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Buttons and links */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base leading-snug font-semibold no-underline transition-[background-color,color,border-color] duration-200 select-none;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    @apply bg-ink text-paper hover:bg-umber;
+  }
+  .btn-secondary {
+    @apply border-[1.5px] border-ink text-ink hover:bg-paper-lift;
+  }
+  .btn-ghost {
+    @apply text-ink hover:bg-salmon-soft/70;
+  }
+  .btn-sm {
+    @apply min-h-10 px-4 text-small;
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 font-semibold no-underline text-ink;
+  }
+  .link-arrow::after {
+    content: "\2192";
+    @apply transition-transform duration-200;
+  }
+  @media (hover: hover) {
+    .link-arrow:hover::after {
+      transform: translateX(4px);
+    }
+  }
+  .link-arrow[aria-pressed="true"] {
+    text-decoration: underline;
+    text-decoration-color: var(--color-salmon);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .textlink {
+    @apply font-semibold no-underline text-ink underline decoration-salmon decoration-2 underline-offset-4 hover:decoration-umber;
+  }
+
+  /* Cards, tags, chips */
+  .card {
+    @apply rounded-card border border-rule bg-paper-lift shadow-card;
+  }
+  .card-pad {
+    @apply p-6 md:p-8;
+  }
+  .card[aria-pressed="true"] {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .card-hover {
+    @apply transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-lift;
+  }
+  .tag {
+    @apply inline-flex min-h-7 items-center gap-1.5 rounded-full bg-salmon-soft px-3 text-small leading-none font-semibold text-ink;
+  }
+  .tag-outline {
+    @apply bg-transparent border-[1.5px] border-edge;
+  }
+  .chip {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-rule-strong bg-transparent px-4 text-small font-semibold no-underline text-ink transition-colors hover:bg-salmon-soft/70;
+  }
+  .chip[aria-pressed="true"] {
+    @apply border-ink bg-ink text-paper;
+  }
+  .chip-sm {
+    @apply min-h-9 px-3;
+  }
+
+  /* People */
+  .avatar {
+    @apply grid size-28 shrink-0 place-items-center overflow-hidden rounded-full bg-salmon-soft font-display text-4xl font-medium text-ink ring-1 ring-rule-strong;
+  }
+  .avatar img {
+    @apply size-full object-cover;
+  }
+
+  /* Logo plate: the emblem always sits on paper, never on a dark or coloured field */
+  .logo-plate {
+    @apply grid place-items-center rounded-full bg-paper ring-1 ring-rule-strong shadow-card;
+  }
+
+  /* Long-form text */
+  .prose {
+    max-width: 66ch;
+  }
+  .prose > * + * {
+    margin-block-start: 1.15em;
+  }
+  .prose h2 {
+    @apply mt-12 text-h3;
+  }
+  .prose h3 {
+    @apply mt-8 text-h4;
+  }
+  .prose ul {
+    list-style: disc;
+    padding-inline-start: 1.5rem;
+  }
+  .prose ol {
+    list-style: decimal;
+    padding-inline-start: 1.5rem;
+  }
+  .prose li + li {
+    margin-block-start: 0.5em;
+  }
+  .prose a {
+    @apply font-semibold no-underline text-ink underline decoration-salmon decoration-2 underline-offset-4 hover:decoration-umber;
+  }
+  .prose blockquote {
+    @apply my-8 border-l-[3px] border-salmon pl-6 font-display text-lede italic text-ink;
+  }
+  .prose img {
+    @apply rounded-card border border-rule;
+  }
+  .prose figure {
+    @apply my-8;
+  }
+  .prose figcaption {
+    @apply mt-3 text-small muted;
+  }
+  .prose code {
+    @apply rounded bg-paper-deep px-1.5 py-0.5 font-mono text-[0.92em];
+  }
+
+  /* Numbers */
+  .stat-num {
+    @apply font-display text-5xl leading-none font-normal text-ink tabular-nums md:text-6xl;
+  }
+  .stat-label {
+    @apply mt-3 text-small font-semibold tracking-[0.08em] text-umber uppercase;
+  }
+
+  /* Forms */
+  .field {
+    @apply min-h-12 rounded-full border-[1.5px] border-edge bg-paper-lift px-5 text-base text-ink placeholder:text-umber;
+  }
+  .field::placeholder {
+    opacity: 0.85;
+  }
+
+  /* Reveal on scroll (only when JavaScript is available) */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s var(--ease-soft),
+      transform 0.7s var(--ease-soft);
+  }
+  .js .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* Tables */
+  .table {
+    @apply w-full border-collapse text-base;
+    @media (max-width: 40rem) {
+      min-width: 40rem;
+    }
+  }
+  .table th {
+    @apply border-b-2 border-ink py-3 pr-6 text-left text-small font-semibold tracking-[0.06em] text-umber uppercase;
+  }
+  .table td {
+    @apply border-b border-rule py-4 pr-6 align-top;
+  }
+  .table th:first-child,
+  .table td:first-child {
+    @apply pl-6;
+  }
+  .table tr:last-child td {
+    border-bottom: 0;
+  }
+  .table .num {
+    @apply text-right tabular-nums;
+  }
+}

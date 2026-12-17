@@ -1,0 +1,17 @@
+{
+  "name": "eml-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Environmental Management Laboratory - sample website (Tailwind CSS 4, static HTML)",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "build": "node build.mjs && tailwindcss -i src/site.css -o assets/css/site.css --minify",
+    "build:pages": "node build.mjs",
+    "build:css": "tailwindcss -i src/site.css -o assets/css/site.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

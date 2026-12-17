@@ -1,0 +1,162 @@
+<!--page
+title: Environmental Management Laboratory, Sample University
+description: We measure, model and manage how cities and industries use air, water, land and materials. Meet the lab's research, people and publications.
+nav: none
+-->
+<main id="main">
+  <section class="overflow-x-clip">
+    <div class="wrap grid items-center gap-12 pt-12 pb-16 md:pt-16 md:pb-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
+      <div>
+        <p class="eyebrow">Environmental Management Laboratory</p>
+        <h1 class="text-hero mt-6 max-w-[15ch]">Sound decisions about the environment begin with sound evidence.</h1>
+        <p class="lede mt-7 measure-sm">We measure, model and manage how cities and industries use air, water, land and materials, and turn that evidence into tools people can act on.</p>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <a class="btn btn-primary" href="research.html">Explore our research</a>
+          <a class="btn btn-secondary" href="join.html">Join the lab</a>
+        </div>
+      </div>
+      <figure class="relative">
+        <img class="rounded-card border border-rule shadow-card" src="assets/img/hero.webp" srcset="assets/img/hero-672.webp 672w, assets/img/hero.webp 1344w" sizes="(min-width: 1024px) 50vw, 100vw" width="1344" height="756" alt="An illustrated river valley linking mountains, forest and farmland with a city, a factory and wind turbines.">
+        <span class="logo-plate absolute top-5 left-5 size-32 md:size-40"><img src="assets/img/logo.png" width="360" height="360" alt="Environmental Management Laboratory emblem"></span>
+        <figcaption class="sr-only">An overview of the connected natural and urban systems studied by the lab.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="border-y border-rule bg-paper-lift/60" aria-label="The lab in numbers">
+    <dl class="wrap grid grid-cols-2 gap-8 py-10 md:grid-cols-4">
+      <div class="flex flex-col-reverse">
+        <dt class="stat-label">Active projects</dt>
+        <dd class="stat-num">
+{{count:projects}}
+        </dd>
+      </div>
+      <div class="flex flex-col-reverse">
+        <dt class="stat-label">People in the lab</dt>
+        <dd class="stat-num">
+{{count:people}}
+        </dd>
+      </div>
+      <div class="flex flex-col-reverse">
+        <dt class="stat-label">Publications since 2021</dt>
+        <dd class="stat-num">
+{{count:publications}}
+        </dd>
+      </div>
+      <div class="flex flex-col-reverse">
+        <dt class="stat-label">Founded</dt>
+        <dd class="stat-num">2018</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="max-w-[52ch]">
+        <p class="eyebrow">How we work</p>
+        <h2 id="how-h" class="text-h2 mt-4">Measure, model, manage.</h2>
+        <p class="lede mt-5">Every project follows one path, moving from data collected in the field to practical evidence that someone can use to make a decision.</p>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <div class="reveal border-t-2 border-ink pt-6">
+          <p class="eyebrow">01</p>
+          <h3 class="text-h3 mt-5">Measure</h3>
+          <p class="muted mt-4">We build and deploy our own sensor networks, collect water and soil samples on site, and pair them with satellite observations. Gathering measurements directly where emissions and waste arise keeps our evidence grounded in real urban conditions.</p>
+        </div>
+        <div class="reveal border-t-2 border-ink pt-6">
+          <p class="eyebrow">02</p>
+          <h3 class="text-h3 mt-5">Model</h3>
+          <p class="muted mt-4">We turn field measurements into quantitative models of how air, water, materials and land move through a city and its watershed. Each model is tested against independent observations so its limits and uncertainties stay clear.</p>
+        </div>
+        <div class="reveal border-t-2 border-ink pt-6">
+          <p class="eyebrow">03</p>
+          <h3 class="text-h3 mt-5">Manage</h3>
+          <p class="muted mt-4">We sit with city planners, water utilities and regulators to translate model findings into carbon budgets, operating standards and long-term plans. Our code and datasets are published openly so partners can update them as conditions change.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-rule" aria-labelledby="themes-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Research</p>
+          <h2 id="themes-h" class="text-h2">Four themes, one question: how can a city use less and pollute less?</h2>
+        </div>
+        <a class="link-arrow" href="research.html">All projects</a>
+      </div>
+{{partial:theme-cards}}
+    </div>
+  </section>
+
+  <section class="section border-y border-rule bg-paper-lift/50" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Projects</p>
+          <h2 id="projects-h" class="text-h2">Selected projects</h2>
+        </div>
+        <a class="link-arrow" href="research.html">All projects</a>
+      </div>
+{{partial:featured-projects}}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pubs-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Publications</p>
+          <h2 id="pubs-h" class="text-h2">Recent writing</h2>
+        </div>
+        <a class="link-arrow" href="publications.html">All publications</a>
+      </div>
+{{partial:latest-publications}}
+    </div>
+  </section>
+
+  <section class="section border-t border-rule" aria-labelledby="people-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">People</p>
+          <h2 id="people-h" class="text-h2">The people behind the work</h2>
+        </div>
+        <a class="link-arrow" href="people.html">Meet everyone</a>
+      </div>
+{{partial:people-preview}}
+    </div>
+  </section>
+
+  <section class="section-sm border-t border-rule" aria-labelledby="news-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">News</p>
+          <h2 id="news-h" class="text-h2">What has been happening</h2>
+        </div>
+        <a class="link-arrow" href="news.html">All news</a>
+      </div>
+{{partial:latest-news}}
+    </div>
+  </section>
+
+  <section class="section border-t border-rule" aria-labelledby="join-h">
+    <div class="wrap">
+      <div class="rounded-card bg-salmon-soft p-8 md:p-14 lg:p-20">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center">
+          <div>
+            <p class="eyebrow">Join us</p>
+            <h2 id="join-h" class="text-h2 mt-4 max-w-[22ch]">Curious about how cities can use less and pollute less?</h2>
+            <p class="mt-5 measure-sm">We welcome applications from prospective PhD candidates, postdoctoral researchers and master's students across engineering, environmental science, data analysis and public policy. If you enjoy pairing fieldwork with careful modelling, read about our current openings or send a short note introducing your interests.</p>
+          </div>
+          <div class="flex flex-wrap gap-4 lg:justify-end">
+            <a class="btn btn-primary" href="join.html">See open positions</a>
+            <a class="btn btn-secondary" href="about.html#contact">Write to us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
